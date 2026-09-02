@@ -18,4 +18,7 @@ public interface BillParticipantMapper {
             "JOIN t_bill b ON bp.bill_id = b.id " +
             "WHERE bp.payment_status = 'PENDING'")
     List<Map<String, Object>> findAllPendingDebts();
+
+    @Update("UPDATE t_bill_participant SET payment_status = 'SETTLED' WHERE payment_status = 'PENDING'")
+    int markAllAsSettled();
 }

@@ -54,4 +54,10 @@ public class BillController {
 
         return billService.createComplexBill(bill, items, itemParticipantsMap);
     }
+
+    @PostMapping("/settle-all")
+    public String settleAll() {
+        settlementService.settleAllDebts();
+        return "All debts settled successfully!";
+    }
 }

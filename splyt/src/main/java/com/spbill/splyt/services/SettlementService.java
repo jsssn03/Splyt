@@ -77,4 +77,8 @@ public class SettlementService {
 
         return instructions;
     }
+
+    public void settleAllDebts() {
+        billParticipantMapper.markAllAsSettled();
+    }
 }
